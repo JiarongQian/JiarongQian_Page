@@ -107,7 +107,8 @@
     color: #fff;
 }
 
-.venue-tag.conference {
+.venue-tag.conference,
+.venue-tag.preprint {
     background-color: #a78bfa;
 }
 

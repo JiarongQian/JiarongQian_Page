@@ -41,6 +41,8 @@ import complexity_paradox_img from "../assets/paper_image/complexity_paradox_gpt
 import samla_clip_framework_img from "../assets/paper_image/samla_clip_framework.png";
 import medjudge_img from "../assets/paper_image/medjudge_framework.png";
 import amia_entropy_img from "../assets/paper_image/amia_entropy.png";
+import tomoclock_img from "../assets/paper_image/tomoclock.png";
+import opentumorboard_img from "../assets/paper_image/opentumorboard.png";
 
 
 import clay_video from "../assets/video/clay.mp4";
@@ -81,6 +83,61 @@ const publications = [
         },
         image: complexity_paradox_img,
         tags: ["Medical AI", "Multimodal Diagnosis", "LLM Agents", "Clinical Evaluation"],
+    },
+    {
+        id: "tomoclock",
+        year: 2026,
+        title: "Multimodal organ aging clocks from routine chest computed tomography",
+        abstract: "A single chest CT scan captures several organs that may age at different rates. We developed TomoClock to estimate the biological age of ten organs from one scan. We trained the model on chest CT images paired with organ-specific descriptions from radiology reports. Once trained, it needs only the images. Differences between estimated organ age and chronological age tracked findings such as an enlarged heart and calcification of the aorta. In the National Lung Screening Trial, participants with seven or more organs classified as aged had a higher risk of death than those with none (hazard ratio 3.18). Changes in organ age across three annual scans provided additional information about mortality risk. In a separate evaluation on 43,581 cardiac CT scans at Houston Methodist, adding TomoClock age to chronological age improved prediction of heart failure and all-cause mortality.",
+        authors: [
+            { name: "Anqi Li", role: "first" },
+            { name: "Zhixuan Ge", role: "first" },
+            { name: "Jiarong Qian" },
+            { name: "Kexin Geng" },
+            { name: "Hanwen Xu" },
+            { name: "Mohammad Alkhaleefah" },
+            { name: "Budhaditya Bose" },
+            { name: "Khurram Nasir" },
+            { name: "Sadeer Al-Kindi", role: "corresponding" },
+            { name: "Wei Qiu", role: "corresponding" },
+        ],
+        venues: [
+            { name: "medRxiv 2026 (Preprint)", type: "preprint" },
+        ],
+        links: {
+            pdf: "https://www.medrxiv.org/content/10.64898/2026.12.10.26369992v1.full.pdf",
+        },
+        image: tomoclock_img,
+        tags: ["Medical AI", "Biological Aging", "Chest CT", "Multimodal"],
+    },
+    {
+        id: "opentumorboard",
+        year: 2026,
+        title: "OpenTumorBoard: A Real-World Benchmark of Multidisciplinary Tumor Board Discussion Trajectories",
+        abstract: "How well can a large language model contribute to a discussion among cancer specialists? We developed OpenTumorBoard from public recordings of multidisciplinary tumor board meetings. The benchmark covers 611 patient cases and 19,157 conversational turns across ten specialist roles. In one task, a model answers a question posed to a specialist during a meeting. In the other, it simulates the full discussion and works toward a consensus on treatment, surgery, follow-up, and clinical trial eligibility. We evaluated 14 models against the recorded discussions. The best scores were 3.43 out of 5 for agreement with individual specialists’ answers and 2.78 out of 5 for agreement with the board’s conclusions. Supervised fine-tuning and reinforcement learning improved performance on held-out cases. Three physicians also reviewed a sample of the cases and confirmed that they preserved key clinical details and the boards’ decisions.",
+        authors: [
+            { name: "Anqi Li", role: "first" },
+            { name: "Zhixuan Ge", role: "first" },
+            { name: "Yixuan Duan", role: "first" },
+            { name: "Jiarong Qian" },
+            { name: "Chi-Yu Chen", role: "co-third" },
+            { name: "MingYu Lu", role: "co-third" },
+            { name: "Huan-Yu Hsu", role: "co-third" },
+            { name: "Yu Gu" },
+            { name: "Yue Guo" },
+            { name: "Sheng Wang" },
+            { name: "Wei Qiu", role: "co-last" },
+            { name: "Hanwen Xu", role: "co-last" },
+        ],
+        venues: [
+            { name: "arXiv 2026 (Preprint)", type: "preprint" },
+        ],
+        links: {
+            pdf: "https://arxiv.org/pdf/2609.32810",
+            msg: "§ Co-third authors, ‡ Co-last authors",
+        },
+        image: opentumorboard_img,
+        tags: ["Medical AI", "Oncology", "Multimodal", "LLM Evaluation"],
     },
     {
         id: "when-models-hesitate-token-entropy",
@@ -154,6 +211,7 @@ const publications = [
 
 const tagColors = {
     conference: "conference",
+    preprint: "preprint",
     journal: "journal",
     workshop: "workshop",
     // submission: "submission",
@@ -321,6 +379,8 @@ export default function Publications() {
                                     let symbol = "";
                                     if (author.role === "first") symbol = "*";
                                     if (author.role === "second") symbol = "**";
+                                    if (author.role === "co-third") symbol = "§";
+                                    if (author.role === "co-last") symbol = "‡";
                                     if (author.role === "advisor") symbol = "†";
                                     const isCorresponding = author.role === "corresponding";
 
